@@ -35,6 +35,14 @@ opt.foldmethod = "expr"
 opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldlevelstart = 99
 
+-- Don't Auto Comment on Enter
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "*",
+    callback = function()
+        vim.opt_local.formatoptions:remove({ "r", "o" })
+    end,
+})
+
 -- Spelling: keep a personal dictionary in the config
 local spell_dir = vim.fn.stdpath("config") .. "/spell"
 vim.fn.mkdir(spell_dir, "p")

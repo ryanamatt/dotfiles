@@ -88,6 +88,9 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = { title = "File Manager"},
-    float = true
+    match = { title = "1700-1800 Ship Simulation"},
+    float = true,
+    no_blur = true,
+    opacity = "1.0 override 1.0 override"
 })
+
