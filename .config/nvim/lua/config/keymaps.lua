@@ -17,6 +17,12 @@ keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
 keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 
+keymap.set('n', '<Esc>', function()
+    local ns = vim.api.nvim_create_namespace('nvim.multicursor')
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+    vim.cmd('nohlsearch')
+end)
+
 local opts = { noremap = true, silent = true }
 -- Normal Mode: Indent / Outdent a single line
 keymap.set("n", "<Tab>", ">>", opts)
