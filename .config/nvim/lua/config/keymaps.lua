@@ -24,13 +24,18 @@ keymap.set('n', '<Esc>', function()
 end)
 
 local opts = { noremap = true, silent = true }
--- Normal Mode: Indent / Outdent a single line
+
+-- Tabs
 keymap.set("n", "<Tab>", ">>", opts)
-keymap.set("n", "<S-Tab>", "<<", opts)
-
--- Insert Mode
-keymap.set("i", "<S-Tab>", "<C-d>", opts)
-
--- Visual Mode: Indent / Outdent a block and keep the selection highlighted
 keymap.set("v", "<Tab>", ">gv", opts)
+
+-- Shift+Tab 
+keymap.set("n", "<S-Tab>", "<<", opts)
+keymap.set("i", "<S-Tab>", "<C-d>", opts)
 keymap.set("v", "<S-Tab>", "<gv", opts)
+
+-- Ctrl+Tab
+keymap.set("n", "<C-Tab>", ">>", opts)
+keymap.set("i", "<C-Tab>", "<C-t>", opts)
+keymap.set("v", "<C-Tab>", ">gv", opts)
+

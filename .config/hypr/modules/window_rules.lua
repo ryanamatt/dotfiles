@@ -61,6 +61,13 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "no-kwrite-blur",
+    match = { class = "org.kde.kwrite" },
+    no_blur = true,
+    opacity = "1.0 override 1.0 override"
+})
+
+hl.window_rule({
     match = { class = "python3.14"},
     float = true
 })
