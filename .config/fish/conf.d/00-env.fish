@@ -13,6 +13,7 @@ set -gx XDG_CACHE_HOME $HOME/.cache
 # --- PATH ---
 fish_add_path -g $HOME/.local/bin
 fish_add_path -g $HOME/go/bin
+fish_add_path "/usr/lib/qt6/bin/"
 
 # --- Teleport ---
 # Bookmark file used by the `teleport` function and its completions.

@@ -41,12 +41,17 @@ return {
             "awk_ls",
         }
 
-        for _, server in ipairs(servers) do
+        for _, server in ipairs(servers) do 
             vim.lsp.config(server, {
             capabilities = capabilities,
             })
             vim.lsp.enable(server)
         end
+
+        vim.lsp.config("qmlls", {
+            cmd = { "/usr/lib/qt6/bin/qmlls", "--build-dir", "build", "--no-cmake-calls" },
+            capabilities = capabilities,
+        })
 
         -- Global LSP Keybindings (triggered when an LSP attaches to a buffer)
         vim.api.nvim_create_autocmd("LspAttach", {
